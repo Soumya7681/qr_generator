@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Open Source QR Code Generator
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Next.js](https://img.shields.io/badge/Next.js-14.0-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-3.8-cyan)
+
+A valid, privacy-first, and fully customizable QR Code and Barcode generator built with **Next.js 14**, **TypeScript**, **Tailwind CSS**, and **Shadcn UI**.
+
+Designed to be lightweight, fast, and 100% client-side. No data is ever sent to a server.
+
+## Features
+
+- **Privacy First**: All generation happens locally in your browser. No tracking, no database.
+- **Highly Customizable**:
+  - Custom colors (Foreground, Background, Eyes).
+  - Custom shapes (Dots, Squares, Extra Rounded).
+  - **Logo Support**: Upload your own logo to the center of the QR code.
+- **Multiple Formats**:
+  - QR Codes (Website, Text, Wi-Fi, vCard, etc.).
+  - Barcodes (Code 128).
+- **High-Quality Exports**: Download as **SVG** (Vector) or **PNG** (High Res).
+- **Modern UI**: Built with Shadcn UI for a premium, accessible experience.
+- **Responsive**: Works perfectly on desktop, tablet, and mobile.
+
+## Tech Stack
+
+- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components**: [Shadcn UI](https://ui.shadcn.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **QR Library**: [qr-code-styling](https://qr-code-styling.com/)
 
 ## Getting Started
 
-First, run the development server:
+Follow these instructions to get a copy of the project up and running on your local machine.
+
+### Prerequisites
+
+- Node.js 18.17 or later
+- npm, yarn, or pnpm
+
+### Installation
+
+1.  **Clone the repository**
+
+    ```bash
+    git clone https://github.com/yourusername/qr-generator.git
+    cd qr-generator
+    ```
+
+2.  **Install dependencies**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server**
+
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open your browser**
+    Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
+
+## Self-Hosting / Deployment
+
+This project is a standard Next.js application and can be deployed easily to Vercel, Netlify, or self-hosted via Docker/Node.js.
+
+### Production Build
+
+To build the application for production:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```txt
+src/
+ ├─ app/                 # Next.js App Router pages
+ │   ├─ layout.tsx       # Root layout & Metadata
+ │   ├─ page.tsx         # Landing Page
+ │   └─ generate/        # Generator Page
+ │
+ ├─ components/
+ │   ├─ flow/            # Logic steps (Purpose, Input, Customize)
+ │   ├─ qr/              # QR Preview & Download logic
+ │   └─ ui/              # Reusable Shadcn UI components
+ │
+ ├─ hooks/               # Custom React hooks (useQRCode)
+ ├─ lib/                 # Utilities & Helper functions
+ ├─ types/               # TypeScript definitions
+ └── styles/             # Global styles
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contributing
 
-## Learn More
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-To learn more about Next.js, take a look at the following resources:
+1.  Fork the Project
+2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4.  Push to the Branch (`git push origin feature/AmazingFeature`)
+5.  Open a Pull Request
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Distributed under the MIT License. See `LICENSE` for more information.
 
-## Deploy on Vercel
+## Support
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If you find this project useful, please consider supporting development!
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<!--
+<a href="https://www.buymeacoffee.com/yourusername" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a> -->
