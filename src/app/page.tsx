@@ -45,18 +45,18 @@ export default function Home() {
             <div className="flex-1 text-center lg:text-left">
               <div className="inline-flex items-center gap-3 bg-white border border-slate-200 px-4 py-1.5 rounded-full mb-6 lg:mb-8 shadow-sm animate-in fade-in slide-in-from-top-4 duration-700">
                 <span className="flex h-1.5 w-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">The Gold Standard for QR Design</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">High-Precision QR Code & Barcode Studio</span>
               </div>
 
               <h1 className="max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
                 <span className="block text-4xl sm:text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.1] mb-6 lg:mb-8 animate-in slide-in-from-left-8 duration-1000">
-                  Elevate Your Brand <br className="hidden sm:block" />
-                  With Every <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-600 to-purple-600">Scan.</span>
+                  QR Codes That <br className="hidden sm:block" />
+                  Actually Fit Your <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-600 to-purple-600">Brand.</span>
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-slate-500 max-w-xl mx-auto lg:mx-0 mb-10 lg:mb-12 leading-relaxed animate-in slide-in-from-left-12 duration-1000 delay-200">
-                Stop settling for boring, generic codes. QrNestGen translates your complex data into <span className="text-slate-900 border-b-2 border-indigo-100">beautiful, secure</span>, and infinitely scalable vectors.
+                Ditch the generic black-and-white squares. QrNestGen helps you craft <span className="text-slate-900 border-b-2 border-indigo-100">private, vector-sharp</span> QR codes with custom logos and colors in seconds.
               </p>
 
               <div className="grid grid-cols-1 sm:flex sm:flex-row items-center justify-center lg:justify-start gap-4 animate-in slide-in-from-left-16 duration-1000 delay-400">
@@ -127,10 +127,10 @@ export default function Home() {
       <section id="features" className="py-16 lg:py-24 bg-white relative overflow-hidden">
         <div className="container px-4 mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-16 lg:mb-20">
-             <h2 className="text-indigo-600 font-bold tracking-tighter uppercase mb-3 lg:mb-4 text-sm">Core Capabilities</h2>
-            <h3 className="text-3xl lg:text-5xl font-black text-slate-900 mb-6 italic tracking-tight">Built for Professionals, <br className="hidden sm:block" /> Available for Everyone.</h3>
+             <h2 className="text-indigo-600 font-bold tracking-tighter uppercase mb-3 lg:mb-4 text-sm">Design & Privacy</h2>
+            <h3 className="text-3xl lg:text-5xl font-black text-slate-900 mb-6 italic tracking-tight">Professional Features. <br className="hidden sm:block" /> Zero Privacy Compromise.</h3>
             <p className="text-lg lg:text-xl text-slate-600 font-medium">
-              We leverage browser-based processing to ensure your data stays where it belongs: with you.
+              We process everything directly in your browser. No servers, no tracking, just high-quality files ready for print or web.
             </p>
           </div>
 
@@ -185,7 +185,7 @@ export default function Home() {
                Ready to create?
             </h2>
             <p className="text-lg text-slate-500 mb-10 max-w-xl font-medium leading-relaxed">
-               Join thousands of professionals crafting their digital identity with QrNestGen. Simple, private, and always free.
+               Start creating your custom QR codes now. No accounts, no subscriptions—just a clean tool that works when you need it.
             </p>
             <Link href="/generate">
                <Button size="lg" className="h-16 px-12 text-lg rounded-2xl bg-indigo-600 hover:bg-slate-900 text-white shadow-xl hover:shadow-indigo-100 transition-all duration-300 font-bold group">
@@ -218,7 +218,7 @@ export default function Home() {
                    </span>
                 </Link>
                 <p className="text-slate-400 leading-relaxed max-w-xs text-sm">
-                   The next generation of QR code design. Privacy-first, high-quality, and always free.
+                   High-performance QR code and barcode studio. Built with a focus on privacy and vector precision.
                 </p>
              </div>
              <div className="text-center md:text-left">

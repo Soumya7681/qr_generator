@@ -13,7 +13,17 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, RotateCcw, Wand2, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PURPOSES } from '@/constants/purposes';
+import type { Metadata } from 'next';
 import { SEOContent } from '@/components/layout/SEOContent';
+
+export const metadata: Metadata = {
+  title: 'Custom QR Code Studio | QrNestGen',
+  description: 'Design and download high-quality, private QR codes. Customize colors, add logos, and export in SVG or PNG formats instantly.',
+  alternates: {
+    canonical: '/generate',
+  },
+};
+
 
 export default function GeneratePage() {
     const {
