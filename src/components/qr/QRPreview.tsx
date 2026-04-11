@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
 import QRCodeStyling, { Options } from 'qr-code-styling';
-import Barcode from 'react-barcode';
 import { QRConfig } from '@/types/generator';
 import { Card } from '@/components/ui/card';
 
@@ -37,7 +36,7 @@ export const QRPreview = forwardRef<QRPreviewHandle, QRPreviewProps>(({ content,
 
     // Update QR Code
     useEffect(() => {
-        if (!qrCodeRef.current || config.isBarcode) return;
+        if (!qrCodeRef.current) return;
 
         const options: Options = {
             data: content,
@@ -65,30 +64,12 @@ export const QRPreview = forwardRef<QRPreviewHandle, QRPreviewProps>(({ content,
             containerRef.current.innerHTML = '';
             qrCodeRef.current.append(containerRef.current);
         }
-    }, [content, config, config.isBarcode]);
+    }, [content, config]);
 
     // Expose download functionality
     useImperativeHandle(ref, () => ({
         download: (options: { name: string; extension: 'png' | 'svg' | 'jpeg' | 'webp' }) => {
-            if (config.isBarcode) {
-                // Fallback for Barcode (basic SVG download for now, complex canvas conversion needed for PNG)
-                const element = document.getElementById(id); // Use the passed ID on the card
-                const svg = element?.querySelector('svg');
-                if (svg) {
-                    const serializer = new XMLSerializer();
-                    const source = serializer.serializeToString(svg);
-                    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
-
-                    const downloadLink = document.createElement("a");
-                    downloadLink.href = url;
-                    downloadLink.download = `${options.name}.${options.extension}`;
-                    document.body.appendChild(downloadLink);
-                    downloadLink.click();
-                    document.body.removeChild(downloadLink);
-                }
-            } else {
-                qrCodeRef.current?.download({ name: options.name, extension: options.extension });
-            }
+            qrCodeRef.current?.download({ name: options.name, extension: options.extension });
         }
     }));
 
@@ -101,21 +82,8 @@ export const QRPreview = forwardRef<QRPreviewHandle, QRPreviewProps>(({ content,
     }
 
     return (
-        <Card className="p-8 flex items-center justify-center bg-white overflow-hidden shadow-none border-0" id={id}>
-            {config.isBarcode ? (
-                <Barcode
-                    value={content}
-                    width={2}
-                    height={100}
-                    format="CODE128"
-                    displayValue={true}
-                    fontOptions="bold"
-                    background={config.backgroundOptions.color}
-                    lineColor={config.dotsOptions.color}
-                />
-            ) : (
-                <div ref={containerRef} className="qr-container" />
-            )}
+        <Card className="p-8 flex items-center justify-center bg-white overflow-hidden shadow-none border-0 w-full h-full" id={id}>
+            <div ref={containerRef} className="qr-container w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:max-w-full [&>svg]:max-h-full" />
         </Card>
     );
 });

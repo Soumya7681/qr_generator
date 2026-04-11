@@ -1,5 +1,5 @@
 {
-  "name": "qr_generator",
+  "name": "qr-nest-gen",
   "version": "0.1.0",
   "private": true,
   "scripts": {

@@ -1,4 +1,4 @@
-# Open Source QR Code Generator
+# QrNestGen - Advanced QR Code Generator
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Next.js](https://img.shields.io/badge/Next.js-14.0-black)

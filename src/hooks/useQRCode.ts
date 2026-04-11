@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { PurposeType, QRConfig } from '@/types/generator';
-import { BARCODE_SUPPORTED_PURPOSES } from '@/constants/purposes';
 import { buildLink } from '@/lib/buildLink';
 
 const DEFAULT_CONFIG: QRConfig = {
@@ -24,7 +23,6 @@ const DEFAULT_CONFIG: QRConfig = {
         color: '#000000',
         type: 'dot',
     },
-    isBarcode: false,
 };
 
 export const useQRCode = () => {
@@ -41,11 +39,6 @@ export const useQRCode = () => {
     const selectPurpose = (p: PurposeType) => {
         setPurpose(p);
         setStep(2);
-        const supportsBarcode = BARCODE_SUPPORTED_PURPOSES.includes(p);
-        setConfig(prev => ({
-            ...prev,
-            isBarcode: supportsBarcode && prev.isBarcode
-        }));
     };
 
     const updateConfig = (update: Partial<QRConfig>) => {

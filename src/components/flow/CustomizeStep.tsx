@@ -1,6 +1,5 @@
 import React from 'react';
 import { PurposeType, QRConfig } from '@/types/generator';
-import { BARCODE_SUPPORTED_PURPOSES } from '@/constants/purposes';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -15,8 +14,6 @@ interface CustomizeStepProps {
 }
 
 export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepProps) => {
-    const supportsBarcode = BARCODE_SUPPORTED_PURPOSES.includes(purposeId);
-
     const handleUpdate = (updates: Partial<QRConfig>) => {
         setConfig(prev => ({ ...prev, ...updates }));
     };
@@ -33,28 +30,26 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
     };
 
     return (
-        <div className="space-y-6">
-            <div className="flex items-center justify-between border-b pb-4">
-                <h3 className="text-lg font-medium">Customize Design</h3>
-                {supportsBarcode && (
-                    <div className="flex items-center space-x-2">
-                        <Switch
-                            id="barcode-mode"
-                            checked={config.isBarcode}
-                            onCheckedChange={(checked) => handleUpdate({ isBarcode: checked })}
-                        />
-                        <Label htmlFor="barcode-mode">Barcode Mode</Label>
-                    </div>
-                )}
+        <div className="space-y-8 animate-in slide-in-from-right-8 fade-in duration-500 delay-100">
+            <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                    <div className="h-2 w-2 rounded-full bg-purple-600 animate-pulse"></div>
+                    <Label className="text-sm font-black uppercase tracking-[0.2em] text-slate-400">Design Controls</Label>
+                </div>
             </div>
 
-            {config.isBarcode ? (
-                <div className="p-4 bg-muted rounded-md text-sm text-muted-foreground">
-                    Barcode customization is limited to basic colors. Switch off Barcode Mode for full QR design features.
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                        <div>
-                            <Label>Bar Color</Label>
-                            <div className="flex items-center space-x-2 mt-1.5">
+            <Tabs defaultValue="colors" className="w-full">
+                <TabsList className="grid w-full grid-cols-3 h-14 bg-slate-100/50 p-1.5 rounded-2xl border border-slate-200/50">
+                    <TabsTrigger value="colors" className="rounded-xl font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-indigo-600">Colors</TabsTrigger>
+                    <TabsTrigger value="shapes" className="rounded-xl font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-indigo-600">Shapes</TabsTrigger>
+                    <TabsTrigger value="logo" className="rounded-xl font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-indigo-600">Assets</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="colors" className="space-y-6 pt-8 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <div className="grid grid-cols-2 gap-8">
+                        <div className="space-y-3">
+                            <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Dots Color</Label>
+                            <div className="h-12 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-inner group/color relative">
                                 <input
                                     type="color"
                                     value={config.dotsOptions.color}
@@ -62,13 +57,14 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
                                         ...prev,
                                         dotsOptions: { ...prev.dotsOptions, color: e.target.value }
                                     }))}
-                                    className="h-9 w-14 p-1 rounded cursor-pointer border"
+                                    className="absolute inset-[-4px] h-[calc(100%+8px)] w-[calc(100%+8px)] cursor-pointer"
                                 />
                             </div>
                         </div>
-                        <div>
-                            <Label>Background</Label>
-                            <div className="flex items-center space-x-2 mt-1.5">
+
+                        <div className="space-y-3">
+                            <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Background</Label>
+                            <div className="h-12 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-inner group/color relative">
                                 <input
                                     type="color"
                                     value={config.backgroundOptions.color}
@@ -76,54 +72,14 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
                                         ...prev,
                                         backgroundOptions: { ...prev.backgroundOptions, color: e.target.value }
                                     }))}
-                                    className="h-9 w-14 p-1 rounded cursor-pointer border"
+                                    className="absolute inset-[-4px] h-[calc(100%+8px)] w-[calc(100%+8px)] cursor-pointer"
                                 />
                             </div>
                         </div>
-                    </div>
-                </div>
-            ) : (
-                <Tabs defaultValue="colors" className="w-full">
-                    <TabsList className="grid w-full grid-cols-3">
-                        <TabsTrigger value="colors">Colors</TabsTrigger>
-                        <TabsTrigger value="shapes">Shapes</TabsTrigger>
-                        <TabsTrigger value="logo">Logo</TabsTrigger>
-                    </TabsList>
 
-                    <TabsContent value="colors" className="space-y-4 pt-4">
-                        <div className="grid grid-cols-2 gap-6">
-                            <div className="space-y-2">
-                                <Label>Dots Color</Label>
-                                <div className="flex items-center gap-2">
-                                    <input
-                                        type="color"
-                                        value={config.dotsOptions.color}
-                                        onChange={(e) => setConfig(prev => ({
-                                            ...prev,
-                                            dotsOptions: { ...prev.dotsOptions, color: e.target.value }
-                                        }))}
-                                        className="h-10 w-full cursor-pointer rounded-md border"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <Label>Background</Label>
-                                <div className="flex items-center gap-2">
-                                    <input
-                                        type="color"
-                                        value={config.backgroundOptions.color}
-                                        onChange={(e) => setConfig(prev => ({
-                                            ...prev,
-                                            backgroundOptions: { ...prev.backgroundOptions, color: e.target.value }
-                                        }))}
-                                        className="h-10 w-full cursor-pointer rounded-md border"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <Label>Corner Square Color</Label>
+                        <div className="space-y-3">
+                            <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Corner Square</Label>
+                            <div className="h-12 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-inner group/color relative">
                                 <input
                                     type="color"
                                     value={config.cornersSquareOptions?.color}
@@ -131,12 +87,14 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
                                         ...prev,
                                         cornersSquareOptions: { ...prev.cornersSquareOptions, color: e.target.value }
                                     }))}
-                                    className="h-10 w-full cursor-pointer rounded-md border"
+                                    className="absolute inset-[-4px] h-[calc(100%+8px)] w-[calc(100%+8px)] cursor-pointer"
                                 />
                             </div>
+                        </div>
 
-                            <div className="space-y-2">
-                                <Label>Corner Dot Color</Label>
+                        <div className="space-y-3">
+                            <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Corner Dot</Label>
+                            <div className="h-12 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-inner group/color relative">
                                 <input
                                     type="color"
                                     value={config.cornersDotOptions?.color}
@@ -144,15 +102,17 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
                                         ...prev,
                                         cornersDotOptions: { ...prev.cornersDotOptions, color: e.target.value }
                                     }))}
-                                    className="h-10 w-full cursor-pointer rounded-md border"
+                                    className="absolute inset-[-4px] h-[calc(100%+8px)] w-[calc(100%+8px)] cursor-pointer"
                                 />
                             </div>
                         </div>
-                    </TabsContent>
+                    </div>
+                </TabsContent>
 
-                    <TabsContent value="shapes" className="space-y-4 pt-4">
-                        <div className="space-y-2">
-                            <Label>Dots Style</Label>
+                <TabsContent value="shapes" className="space-y-6 pt-8 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <div className="grid grid-cols-1 gap-6">
+                        <div className="space-y-3">
+                            <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Dots Geometry</Label>
                             <Select
                                 value={config.dotsOptions.type}
                                 onValueChange={(val: any) => setConfig(prev => ({
@@ -160,7 +120,7 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
                                     dotsOptions: { ...prev.dotsOptions, type: val }
                                 }))}
                             >
-                                <SelectTrigger>
+                                <SelectTrigger className="h-12 rounded-2xl border-slate-200 font-bold text-slate-900">
                                     <SelectValue placeholder="Select style" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -174,74 +134,85 @@ export const CustomizeStep = ({ config, setConfig, purposeId }: CustomizeStepPro
                             </Select>
                         </div>
 
-                        <div className="space-y-2">
-                            <Label>Corner Square Style</Label>
-                            <Select
-                                value={config.cornersSquareOptions.type}
-                                onValueChange={(val: any) => setConfig(prev => ({
-                                    ...prev,
-                                    cornersSquareOptions: { ...prev.cornersSquareOptions, type: val }
-                                }))}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="dot">Dot</SelectItem>
-                                    <SelectItem value="square">Square</SelectItem>
-                                    <SelectItem value="extra-rounded">Extra Rounded</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
+                        <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                                <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Sq. Corners</Label>
+                                <Select
+                                    value={config.cornersSquareOptions.type}
+                                    onValueChange={(val: any) => setConfig(prev => ({
+                                        ...prev,
+                                        cornersSquareOptions: { ...prev.cornersSquareOptions, type: val }
+                                    }))}
+                                >
+                                    <SelectTrigger className="h-12 rounded-2xl border-slate-200 font-bold text-slate-900">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="dot">Dot</SelectItem>
+                                        <SelectItem value="square">Square</SelectItem>
+                                        <SelectItem value="extra-rounded">Extra Rounded</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
 
-                        <div className="space-y-2">
-                            <Label>Corner Dot Style</Label>
-                            <Select
-                                value={config.cornersDotOptions.type}
-                                onValueChange={(val: any) => setConfig(prev => ({
-                                    ...prev,
-                                    cornersDotOptions: { ...prev.cornersDotOptions, type: val }
-                                }))}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="dot">Dot</SelectItem>
-                                    <SelectItem value="square">Square</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <div className="space-y-3">
+                                <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Dot Corners</Label>
+                                <Select
+                                    value={config.cornersDotOptions.type}
+                                    onValueChange={(val: any) => setConfig(prev => ({
+                                        ...prev,
+                                        cornersDotOptions: { ...prev.cornersDotOptions, type: val }
+                                    }))}
+                                >
+                                    <SelectTrigger className="h-12 rounded-2xl border-slate-200 font-bold text-slate-900">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="dot">Dot</SelectItem>
+                                        <SelectItem value="square">Square</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
                         </div>
-                    </TabsContent>
+                    </div>
+                </TabsContent>
 
-                    <TabsContent value="logo" className="space-y-4 pt-4">
-                        <div className="space-y-2">
-                            <Label>Upload Logo (Center Image)</Label>
+                <TabsContent value="logo" className="space-y-6 pt-8 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <div className="space-y-4">
+                        <Label className="text-xs font-black text-slate-500 uppercase tracking-widest">Brand Mark (Overlay)</Label>
+                        <div className="relative group/upload">
+                            <div className="absolute inset-0 bg-indigo-600/5 rounded-2xl blur opacity-0 group-hover/upload:opacity-100 transition-opacity"></div>
                             <Input
                                 type="file"
                                 accept="image/*"
                                 onChange={handleImageUpload}
+                                className="relative h-14 rounded-2xl border-dashed border-slate-200 bg-slate-50/50 flex items-center px-6 transition-all group-hover/upload:border-indigo-600 group-hover/upload:bg-white cursor-pointer"
                             />
-                            <p className="text-xs text-muted-foreground">Recommended: Square PNG with transparent background.</p>
                         </div>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Recommend: Transparent Square PNG</p>
+                    </div>
 
-                        {config.image && (
-                            <div className="mt-4">
-                                <Label>Preview</Label>
-                                <div className="mt-2 h-16 w-16 relative border rounded bg-white/50 flex items-center justify-center">
+                    {config.image && (
+                        <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100 flex items-center justify-between">
+                            <div className="flex items-center gap-4">
+                                <div className="h-14 w-14 bg-white rounded-2xl shadow-sm border border-slate-100 p-2 flex items-center justify-center relative group/remov">
                                     <img src={config.image} alt="Logo preview" className="max-h-full max-w-full object-contain" />
-                                    <button
-                                        onClick={() => handleUpdate({ image: '' })}
-                                        className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5 w-5 h-5 flex items-center justify-center text-xs"
-                                    >
-                                        x
-                                    </button>
+                                </div>
+                                <div>
+                                    <p className="text-xs font-black text-slate-900 uppercase">Logo Loaded</p>
+                                    <p className="text-[10px] text-slate-500 font-medium">Ready for rendering</p>
                                 </div>
                             </div>
-                        )}
-                    </TabsContent>
-                </Tabs>
-            )}
+                            <button
+                                onClick={() => handleUpdate({ image: '' })}
+                                className="h-10 px-4 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-black hover:border-red-200 hover:text-red-600 transition-all shadow-sm"
+                            >
+                                Remove
+                            </button>
+                        </div>
+                    )}
+                </TabsContent>
+            </Tabs>
         </div>
     );
 };

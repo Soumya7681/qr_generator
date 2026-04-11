@@ -37,7 +37,6 @@ export interface QRConfig {
     type: 'dot' | 'square';
   };
 
-  isBarcode: boolean; // Keep for legacy/switching support
 }
 
 export interface GeneratorState {

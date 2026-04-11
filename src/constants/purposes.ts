@@ -53,4 +53,3 @@ export const PURPOSES: Purpose[] = [
     },
 ];
 
-export const BARCODE_SUPPORTED_PURPOSES: Purpose['id'][] = ['custom_text', 'website'];
